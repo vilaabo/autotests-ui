@@ -1,0 +1,23 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Playwright: сохранённая сессия (cookies, localStorage) и артефакты
+browser-state.json
+test-results/
+playwright-report/
+
+# Переменные окружения
+.env
+
+# IDE и системные файлы
+.idea/
+.vscode/
+.DS_Store
