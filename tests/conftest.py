@@ -8,7 +8,7 @@ def chromium_page(playwright: Playwright) -> Page:
     yield browser.new_page()
 
 
-@pytest.fixture
+@pytest.fixture(scope='session')
 def initialize_browser_state(playwright: Playwright):
     browser = playwright.chromium.launch(headless=False)
     context = browser.new_context()
@@ -38,10 +38,15 @@ def initialize_browser_state(playwright: Playwright):
     expect(dashboard_title).to_have_text('Dashboard')
 
     context.storage_state(path='browser-state.json')
+    
+    browser.close()
 
 
 @pytest.fixture
 def chromium_page_with_state(initialize_browser_state, playwright: Playwright) -> Page:
     browser = playwright.chromium.launch(headless=False)
     context = browser.new_context(storage_state='browser-state.json')
+    
     yield context.new_page()
+    
+    browser.close()
